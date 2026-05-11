@@ -1,0 +1,500 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% set page_current = page|default(1) %}
+{% set per_page_current = per_page|default(25) %}
+{% set total_pages_current = total_pages|default(1) %}
+{% set total_rows_current = total_rows|default(rows|length) %}
+{% set q_current = q|default("") %}
+{% set status_current = status_filter|default("semua") %}
+{% set allowed_status_current = allowed_status|default(["semua", "baru", "diproses", "selesai", "arsip"]) %}
+{% set allowed_per_page_current = allowed_per_page|default([10, 25, 50, 100]) %}
+{% set start_index_current = start_index|default(1) %}
+{% set end_index_current = end_index|default(rows|length) %}
+{% set base_query = "q=" ~ q_current|urlencode ~ "&status=" ~ status_current ~ "&per_page=" ~ per_page_current %}
+
+<style>
+    .admin-hero {
+        background: linear-gradient(135deg, #14532d, #166534);
+        color: #fff;
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 14px 34px rgba(20, 83, 45, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+    }
+
+    .admin-hero h1 {
+        margin: 0;
+        font-size: 26px;
+    }
+
+    .admin-hero p {
+        margin: 6px 0 0;
+        color: rgba(255,255,255,0.86);
+    }
+
+    .admin-user-area {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .admin-badge {
+        background: rgba(255,255,255,0.14);
+        border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 999px;
+        padding: 9px 13px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .logout-btn {
+        background: #fff;
+        color: #14532d;
+        border-radius: 999px;
+        padding: 9px 13px;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 22px;
+    }
+
+    .stat-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .stat-label {
+        margin: 0;
+        color: #6b7280;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .stat-value {
+        margin: 8px 0 0;
+        font-size: 30px;
+        font-weight: 800;
+        color: #14532d;
+    }
+
+    .filter-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        padding: 16px;
+        margin-bottom: 18px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .filter-form {
+        display: grid;
+        grid-template-columns: 1fr 180px 150px auto auto;
+        gap: 12px;
+        align-items: end;
+    }
+
+    .field label {
+        display: block;
+        font-size: 12px;
+        color: #374151;
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+        width: 100%;
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+        padding: 10px 11px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .table-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        overflow: hidden;
+        margin-bottom: 40px;
+    }
+
+    .table-header {
+        padding: 18px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        background: linear-gradient(180deg, #fff, #f9fafb);
+    }
+
+    .table-header h2 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .table-header p {
+        margin: 4px 0 0;
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    .admin-table-wrap {
+        overflow-x: auto;
+    }
+
+    .admin-table {
+        width: 100%;
+        min-width: 950px;
+        border-collapse: collapse;
+    }
+
+    .admin-table th {
+        background: #f9fafb;
+        color: #374151;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.45px;
+        padding: 13px 14px;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+    }
+
+    .admin-table td {
+        padding: 14px;
+        border-bottom: 1px solid #f0f2f5;
+        vertical-align: top;
+        font-size: 14px;
+    }
+
+    .admin-table tr:hover td {
+        background: #f9fffb;
+    }
+
+    .case-number {
+        font-weight: 800;
+        color: #14532d;
+        white-space: nowrap;
+    }
+
+    .person-name {
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .muted-small {
+        color: #6b7280;
+        font-size: 12px;
+        margin-top: 3px;
+    }
+
+    .status-select {
+        border: 1px solid #bbf7d0;
+        background: #f0fdf4;
+        color: #14532d;
+        border-radius: 10px;
+        padding: 7px 9px;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        min-width: 115px;
+    }
+
+    .action-group {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        padding: 8px 11px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+        border: 1px solid transparent;
+        cursor: pointer;
+    }
+
+    .action-detail {
+        background: #14532d;
+        color: #fff;
+    }
+
+    .action-word {
+        background: #fef3c7;
+        color: #92400e;
+        border-color: #fde68a;
+    }
+
+    .action-user {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+    }
+
+    .action-reset {
+        background: #f3f4f6;
+        color: #374151;
+        border-color: #e5e7eb;
+    }
+
+    .pagination-wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        background: #fff;
+        border-top: 1px solid #e5e7eb;
+        flex-wrap: wrap;
+    }
+
+    .pagination-info {
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    .pagination {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 34px;
+        padding: 0 10px;
+        border-radius: 10px;
+        text-decoration: none;
+        border: 1px solid #e5e7eb;
+        background: #fff;
+        color: #374151;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .page-link.active {
+        background: #14532d;
+        color: #fff;
+        border-color: #14532d;
+    }
+
+    .page-link.disabled {
+        pointer-events: none;
+        opacity: 0.45;
+    }
+
+    .empty-state {
+        padding: 46px 20px;
+        text-align: center;
+        color: #6b7280;
+    }
+
+    @media (max-width: 980px) {
+        .filter-form {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 820px) {
+        .admin-hero {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .admin-user-area {
+            justify-content: flex-start;
+        }
+
+        .stat-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-form {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="admin-hero">
+    <div>
+        <h1>Dashboard Admin</h1>
+        <p>Manajemen data permohonan Isbat Nikah PA Rangkasbitung.</p>
+    </div>
+    <div class="admin-user-area">
+        <div class="admin-badge">Login sebagai: {{ admin }}</div>
+        <a href="/logout" class="logout-btn">Keluar</a>
+    </div>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <p class="stat-label">Total Data Sesuai Filter</p>
+        <p class="stat-value">{{ total_rows_current }}</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-label">Halaman</p>
+        <p class="stat-value">{{ page_current }}/{{ total_pages_current }}</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-label">Aksi Cepat</p>
+        <p class="stat-value" style="font-size: 18px; margin-top: 12px;">
+            <a href="/" class="action-btn action-detail">+ Input Permohonan</a>
+        </p>
+    </div>
+</div>
+
+<div class="filter-card">
+    <form method="get" action="/admin" class="filter-form">
+        <div class="field">
+            <label>Cari Data</label>
+            <input type="text" name="q" value="{{ q_current }}" placeholder="Nomor permohonan, nama suami, nama istri, status...">
+        </div>
+
+        <div class="field">
+            <label>Status</label>
+            <select name="status">
+                {% for st in allowed_status_current %}
+                <option value="{{ st }}" {% if status_current == st %}selected{% endif %}>{{ st|capitalize }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Data per Halaman</label>
+            <select name="per_page">
+                {% for n in allowed_per_page_current %}
+                <option value="{{ n }}" {% if per_page_current == n %}selected{% endif %}>{{ n }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="action-btn action-detail">Terapkan</button>
+        <a href="/admin" class="action-btn action-reset">Reset</a>
+    </form>
+</div>
+
+<div class="filter-card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+    <div class="muted-small">
+        Menampilkan {{ start_index_current }} sampai {{ end_index_current }} dari {{ total_rows_current }} data.
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/" class="action-btn action-detail">Tambah Permohonan</a>
+        <a href="/admin/users" class="action-btn action-user">Kelola User</a>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-header">
+        <h2>Daftar Permohonan</h2>
+        <p>Status dapat diubah langsung dari tabel.</p>
+    </div>
+
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nomor Permohonan</th>
+                    <th>Pemohon I</th>
+                    <th>Pemohon II</th>
+                    <th>Status</th>
+                    <th>Tanggal Input</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ start_index_current + loop.index0 }}</td>
+                    <td><div class="case-number">{{ row.nomor_permohonan }}</div></td>
+                    <td>
+                        <div class="person-name">{{ row.suami_nama }}</div>
+                        <div class="muted-small">Pemohon I</div>
+                    </td>
+                    <td>
+                        <div class="person-name">{{ row.istri_nama }}</div>
+                        <div class="muted-small">Pemohon II</div>
+                    </td>
+                    <td>
+                        <form method="post" action="/admin/permohonan/{{ row.id }}/change_status">
+                            <select class="status-select" name="status" onchange="this.form.submit()">
+                                <option value="baru" {% if row.status == "baru" %}selected{% endif %}>Baru</option>
+                                <option value="diproses" {% if row.status == "diproses" %}selected{% endif %}>Diproses</option>
+                                <option value="selesai" {% if row.status == "selesai" %}selected{% endif %}>Selesai</option>
+                                <option value="arsip" {% if row.status == "arsip" %}selected{% endif %}>Arsip</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td>
+                        {{ row.created_at.strftime("%d-%m-%Y") }}
+                        <div class="muted-small">{{ row.created_at.strftime("%H:%M") }} WIB</div>
+                    </td>
+                    <td>
+                        <div class="action-group">
+                            <a class="action-btn action-detail" href="/admin/permohonan/{{ row.id }}">Detail</a>
+                            <a class="action-btn action-word" href="/permohonan/{{ row.id }}/download">Download Word</a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <strong>Data tidak ditemukan</strong>
+                            <p>Coba ubah kata kunci pencarian atau filter status.</p>
+                            <a href="/admin" class="action-btn action-detail">Reset Filter</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination-wrap">
+        <div class="pagination-info">
+            Halaman {{ page_current }} dari {{ total_pages_current }}.
+        </div>
+
+        <div class="pagination">
+            <a class="page-link {% if page_current <= 1 %}disabled{% endif %}" href="/admin?page={{ page_current - 1 }}&{{ base_query }}">Sebelumnya</a>
+
+            {% for p in range(1, total_pages_current + 1) %}
+                {% if p == 1 or p == total_pages_current or (p >= page_current - 2 and p <= page_current + 2) %}
+                    <a class="page-link {% if p == page_current %}active{% endif %}" href="/admin?page={{ p }}&{{ base_query }}">{{ p }}</a>
+                {% elif p == page_current - 3 or p == page_current + 3 %}
+                    <span class="page-link disabled">...</span>
+                {% endif %}
+            {% endfor %}
+
+            <a class="page-link {% if page_current >= total_pages_current %}disabled{% endif %}" href="/admin?page={{ page_current + 1 }}&{{ base_query }}">Berikutnya</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

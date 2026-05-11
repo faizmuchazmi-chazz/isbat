@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ app_name if app_name else "Aplikasi Surat Isbat Nikah" }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --primary: #14532d;
+            --primary-2: #166534;
+            --primary-soft: #dcfce7;
+            --gold: #b7791f;
+            --gold-soft: #fff7ed;
+            --danger: #b42318;
+            --text: #111827;
+            --muted: #6b7280;
+            --line: #e5e7eb;
+            --bg: #f3f6f4;
+            --card: #ffffff;
+            --shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at top left, rgba(20, 83, 45, 0.10), transparent 34%),
+                linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.55;
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: #fff;
+            padding: 22px 24px;
+            border-bottom: 4px solid #d6a84f;
+        }
+
+        .site-header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .brand-mark {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .brand-subtitle {
+            margin: 2px 0 0;
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 14px;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fff;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .page-wrap {
+            max-width: 1120px;
+            margin: 28px auto 50px;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .hero-card {
+            background: var(--card);
+            border: 1px solid rgba(229, 231, 235, 0.9);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .hero-card-body {
+            padding: 26px;
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .hero-title {
+            margin: 0 0 8px;
+            font-size: 28px;
+            line-height: 1.25;
+            letter-spacing: -0.4px;
+        }
+
+        .hero-desc {
+            margin: 0;
+            color: var(--muted);
+            max-width: 760px;
+        }
+
+        .notice-box {
+            background: var(--gold-soft);
+            border: 1px solid #fed7aa;
+            border-left: 6px solid var(--gold);
+            border-radius: 14px;
+            padding: 15px 16px;
+            color: #573b11;
+            font-size: 14px;
+        }
+
+        .progress-panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+            margin-bottom: 22px;
+        }
+
+        .progress-title {
+            margin: 0 0 12px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .step {
+            border: 1px solid var(--line);
+            background: #fbfdff;
+            border-radius: 12px;
+            padding: 10px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .step-number {
+            display: inline-flex;
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 800;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+
+        .form-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            margin-bottom: 22px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+        }
+
+        .form-card-header {
+            padding: 18px 22px;
+            background: linear-gradient(180deg, #ffffff, #f9fafb);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .section-number {
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            background: var(--primary);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .section-heading {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -0.2px;
+        }
+
+        .section-desc {
+            margin: 2px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .form-card-body {
+            padding: 22px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #243044;
+            margin-bottom: 7px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 11px 12px;
+            background: #fff;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary-2);
+            box-shadow: 0 0 0 4px rgba(22, 101, 52, 0.12);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .required {
+            color: var(--danger);
+        }
+
+        .hint {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .mini-card {
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 16px;
+            background: #fcfcfd;
+            margin-bottom: 14px;
+        }
+
+        .mini-card-title {
+            margin: 0 0 12px;
+            font-size: 15px;
+            color: var(--primary);
+        }
+
+        .agreement {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 16px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            color: #374151;
+        }
+
+        .agreement input {
+            width: auto;
+            margin-top: 3px;
+        }
+
+        .submit-panel {
+            display: flex;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f0fdf4, #ffffff);
+            border: 1px solid #bbf7d0;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .submit-note {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        button,
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            border-radius: 13px;
+            padding: 12px 18px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(20, 83, 45, 0.18);
+        }
+
+        button:hover,
+        .btn:hover {
+            background: var(--primary-2);
+        }
+
+        .btn-secondary {
+            background: #4b5563;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f9fafb;
+            color: #374151;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 900px) {
+            .hero-card-body {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .site-header-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .submit-panel {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            button,
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .page-wrap {
+                padding: 0 12px;
+                margin-top: 16px;
+            }
+
+            .hero-title {
+                font-size: 23px;
+            }
+
+            .form-card-body {
+                padding: 16px;
+            }
+
+            .form-card-header {
+                padding: 16px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header-inner">
+        <div class="brand">
+            <div class="brand-mark">PA</div>
+            <div>
+                <p class="brand-title">Pengadilan Agama Rangkasbitung</p>
+                <p class="brand-subtitle">Layanan Pembuatan Draf Permohonan Isbat Nikah</p>
+            </div>
+        </div>
+        <div class="header-badge">Subdomain: itsbat.pa-rangkasbitung.go.id</div>
+    </div>
+</header>
+
+<main class="page-wrap">
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

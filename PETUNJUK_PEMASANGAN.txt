@@ -1,0 +1,43 @@
+FULL app/main.py - dengan route ubah status cepat
+
+File ini berisi:
+1. Login admin
+2. Logout admin
+3. Form permohonan
+4. Simpan permohonan
+5. Download Word
+6. Dashboard admin dengan pagination dan search
+7. Route ubah status cepat:
+   POST /admin/permohonan/{id}/change_status
+8. Detail permohonan
+9. Edit permohonan
+10. Kelola user admin
+11. Edit/hapus/aktif/nonaktif user
+
+Cara pasang:
+1. Stop server:
+   CTRL + C
+
+2. Backup file lama:
+   app/main.py
+   ubah menjadi:
+   app/main_lama.py
+
+3. Extract ZIP ini.
+
+4. Copy file:
+   app/main.py
+   ke:
+   C:\Users\user\Documents\itsbat_fastapi_mvp\app\main.py
+
+5. Jalankan ulang:
+   .\venv\Scripts\Activate.ps1
+   python -m uvicorn app.main:app --reload
+
+6. Buka:
+   http://127.0.0.1:8000/admin
+
+Catatan:
+- Tidak perlu hapus itsbat.db.
+- Tidak perlu ganti template Word.
+- Tidak perlu ganti form.html.

@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .form-hero {
+        background: linear-gradient(135deg, #14532d, #166534);
+        color: #fff;
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 22px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: center;
+        box-shadow: 0 14px 34px rgba(20, 83, 45, 0.18);
+    }
+
+    .form-hero h1 {
+        margin: 0;
+        font-size: 25px;
+    }
+
+    .form-hero p {
+        margin: 6px 0 0;
+        color: rgba(255, 255, 255, 0.86);
+    }
+
+    .btn-outline {
+        background: rgba(255,255,255,0.12);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 12px;
+        padding: 10px 13px;
+        text-decoration: none;
+        font-weight: 800;
+    }
+
+    .form-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        padding: 22px;
+        max-width: 720px;
+    }
+
+    .field {
+        margin-bottom: 16px;
+    }
+
+    label {
+        display: block;
+        font-size: 13px;
+        font-weight: 800;
+        color: #243044;
+        margin-bottom: 7px;
+    }
+
+    input, select {
+        width: 100%;
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+        padding: 11px 12px;
+        font-size: 14px;
+        outline: none;
+    }
+
+    input:focus, select:focus {
+        border-color: #166534;
+        box-shadow: 0 0 0 4px rgba(22,101,52,0.12);
+    }
+
+    .alert {
+        background: #fff1f2;
+        border: 1px solid #fecdd3;
+        color: #b42318;
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+
+    .submit {
+        border: none;
+        border-radius: 13px;
+        padding: 12px 18px;
+        background: #14532d;
+        color: #fff;
+        font-weight: 900;
+        cursor: pointer;
+    }
+
+    .hint {
+        margin-top: 6px;
+        color: #6b7280;
+        font-size: 12px;
+    }
+</style>
+
+<div class="form-hero">
+    <div>
+        <h1>Tambah User Admin</h1>
+        <p>Buat akun petugas baru untuk mengakses dashboard.</p>
+    </div>
+    <a href="/admin/users" class="btn-outline">Kembali</a>
+</div>
+
+<div class="form-card">
+    {% if error %}
+    <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/admin/users/create">
+        <div class="field">
+            <label>Nama Lengkap</label>
+            <input name="full_name" required>
+        </div>
+
+        <div class="field">
+            <label>Username</label>
+            <input name="username" minlength="4" required>
+            <div class="hint">Minimal 4 karakter. Gunakan huruf/angka tanpa spasi agar mudah dikelola.</div>
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+            <input type="password" name="password" minlength="8" required>
+            <div class="hint">Minimal 8 karakter. Untuk produksi, gunakan kombinasi huruf besar, huruf kecil, angka, dan simbol.</div>
+        </div>
+
+        <div class="field">
+            <label>Role</label>
+            <select name="role" required>
+                <option value="admin">Admin</option>
+                <option value="petugas">Petugas</option>
+                <option value="viewer">Viewer</option>
+            </select>
+        </div>
+
+        <button type="submit" class="submit">Simpan User</button>
+    </form>
+</div>
+
+{% endblock %}

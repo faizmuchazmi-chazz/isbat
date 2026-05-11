@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .edit-hero {
+        background: linear-gradient(135deg, #14532d, #166534);
+        color: #fff;
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 22px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: center;
+        box-shadow: 0 14px 34px rgba(20, 83, 45, 0.18);
+    }
+
+    .edit-hero h1 {
+        margin: 0;
+        font-size: 25px;
+    }
+
+    .edit-hero p {
+        margin: 6px 0 0;
+        color: rgba(255, 255, 255, 0.86);
+    }
+
+    .btn-outline {
+        background: rgba(255,255,255,0.12);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 12px;
+        padding: 10px 13px;
+        text-decoration: none;
+        font-weight: 800;
+    }
+
+    .form-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        margin-bottom: 22px;
+        overflow: hidden;
+    }
+
+    .form-card-header {
+        padding: 17px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        background: linear-gradient(180deg, #fff, #f9fafb);
+    }
+
+    .form-card-header h2 {
+        margin: 0;
+        border: 0;
+        padding: 0;
+        font-size: 18px;
+    }
+
+    .form-card-body {
+        padding: 20px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .field {
+        margin-bottom: 16px;
+    }
+
+    label {
+        display: block;
+        font-size: 13px;
+        font-weight: 800;
+        color: #243044;
+        margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+        padding: 11px 12px;
+        font-size: 14px;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 88px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #166534;
+        box-shadow: 0 0 0 4px rgba(22,101,52,0.12);
+    }
+
+    .alert {
+        background: #fff1f2;
+        border: 1px solid #fecdd3;
+        color: #b42318;
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+
+    .mini-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 16px;
+        background: #f9fafb;
+        margin-bottom: 14px;
+    }
+
+    .submit-panel {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        padding: 18px;
+        margin-bottom: 30px;
+    }
+
+    .submit {
+        border: none;
+        border-radius: 13px;
+        padding: 12px 18px;
+        background: #14532d;
+        color: #fff;
+        font-weight: 900;
+        cursor: pointer;
+    }
+
+    .cancel {
+        border-radius: 13px;
+        padding: 12px 18px;
+        background: #4b5563;
+        color: #fff;
+        font-weight: 900;
+        text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+        .edit-hero {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .grid, .grid-3 {
+            grid-template-columns: 1fr;
+        }
+        .submit-panel {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .submit, .cancel {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="edit-hero">
+    <div>
+        <h1>Edit Data Permohonan</h1>
+        <p>{{ row.nomor_permohonan }} • Perubahan akan dipakai saat download Word berikutnya.</p>
+    </div>
+    <a href="/admin/permohonan/{{ row.id }}" class="btn-outline">Kembali Detail</a>
+</div>
+
+{% if error %}
+<div class="alert">{{ error }}</div>
+{% endif %}
+
+<form method="post" action="/admin/permohonan/{{ row.id }}/edit">
+    <section class="form-card">
+        <div class="form-card-header"><h2>Status dan Pengadilan</h2></div>
+        <div class="form-card-body">
+            <div class="grid-3">
+                <div class="field">
+                    <label>Status</label>
+                    <select name="status">
+                        <option value="baru" {% if row.status == "baru" %}selected{% endif %}>baru</option>
+                        <option value="diproses" {% if row.status == "diproses" %}selected{% endif %}>diproses</option>
+                        <option value="selesai" {% if row.status == "selesai" %}selected{% endif %}>selesai</option>
+                        <option value="arsip" {% if row.status == "arsip" %}selected{% endif %}>arsip</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Nama Pengadilan</label>
+                    <input name="nama_pengadilan" value="{{ row.nama_pengadilan }}" required>
+                </div>
+                <div class="field">
+                    <label>Kota/Kabupaten</label>
+                    <input name="kota_pengadilan" value="{{ row.kota_pengadilan }}" required>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header"><h2>Data Suami / Pemohon I</h2></div>
+        <div class="form-card-body">
+            <div class="field"><label>Nama Lengkap</label><input name="suami_nama" value="{{ row.suami_nama }}" required></div>
+            <div class="grid">
+                <div class="field"><label>NIK</label><input name="suami_nik" value="{{ data.suami_nik }}" maxlength="16" minlength="16" pattern="[0-9]{16}" required></div>
+                <div class="field"><label>Umur</label><input type="number" name="suami_umur" value="{{ row.suami_umur }}" required></div>
+            </div>
+            <div class="grid">
+                <div class="field"><label>Agama</label><input name="suami_agama" value="{{ row.suami_agama }}" required></div>
+                <div class="field"><label>Pendidikan</label><input name="suami_pendidikan" value="{{ row.suami_pendidikan }}" required></div>
+            </div>
+            <div class="grid">
+                <div class="field"><label>Tempat Lahir</label><input name="suami_tempat_lahir" value="{{ row.suami_tempat_lahir }}" required></div>
+                <div class="field"><label>Tanggal Lahir</label><input type="date" name="suami_tanggal_lahir" value="{{ row.suami_tanggal_lahir }}" required></div>
+            </div>
+            <div class="field"><label>Pekerjaan</label><input name="suami_pekerjaan" value="{{ row.suami_pekerjaan }}" required></div>
+            <div class="field"><label>Alamat</label><textarea name="suami_alamat" required>{{ data.suami_alamat }}</textarea></div>
+            <div class="field"><label>Email</label><input type="email" name="suami_email" value="{{ data.suami_email }}"></div>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header"><h2>Data Istri / Pemohon II</h2></div>
+        <div class="form-card-body">
+            <div class="field"><label>Nama Lengkap</label><input name="istri_nama" value="{{ row.istri_nama }}" required></div>
+            <div class="grid">
+                <div class="field"><label>NIK</label><input name="istri_nik" value="{{ data.istri_nik }}" maxlength="16" minlength="16" pattern="[0-9]{16}" required></div>
+                <div class="field"><label>Umur</label><input type="number" name="istri_umur" value="{{ row.istri_umur }}" required></div>
+            </div>
+            <div class="grid">
+                <div class="field"><label>Agama</label><input name="istri_agama" value="{{ row.istri_agama }}" required></div>
+                <div class="field"><label>Pendidikan</label><input name="istri_pendidikan" value="{{ row.istri_pendidikan }}" required></div>
+            </div>
+            <div class="grid">
+                <div class="field"><label>Tempat Lahir</label><input name="istri_tempat_lahir" value="{{ row.istri_tempat_lahir }}" required></div>
+                <div class="field"><label>Tanggal Lahir</label><input type="date" name="istri_tanggal_lahir" value="{{ row.istri_tanggal_lahir }}" required></div>
+            </div>
+            <div class="field"><label>Pekerjaan</label><input name="istri_pekerjaan" value="{{ row.istri_pekerjaan }}" required></div>
+            <div class="field"><label>Alamat</label><textarea name="istri_alamat" required>{{ data.istri_alamat }}</textarea></div>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header"><h2>Data Pernikahan</h2></div>
+        <div class="form-card-body">
+            <div class="grid">
+                <div class="field"><label>Tanggal Menikah</label><input type="date" name="tanggal_menikah" value="{{ row.tanggal_menikah }}" required></div>
+                <div class="field"><label>Mahar</label><input name="mahar" value="{{ row.mahar }}" required></div>
+            </div>
+            <div class="field"><label>Tempat Menikah</label><textarea name="tempat_menikah" required>{{ data.tempat_menikah }}</textarea></div>
+            <div class="grid">
+                <div class="field"><label>Status Suami Saat Menikah</label><input name="suami_status_saat_menikah" value="{{ row.suami_status_saat_menikah }}" required></div>
+                <div class="field"><label>Umur Suami Saat Menikah</label><input type="number" name="suami_umur_saat_menikah" value="{{ row.suami_umur_saat_menikah }}" required></div>
+            </div>
+            <div class="grid">
+                <div class="field"><label>Status Istri Saat Menikah</label><input name="istri_status_saat_menikah" value="{{ row.istri_status_saat_menikah }}" required></div>
+                <div class="field"><label>Umur Istri Saat Menikah</label><input type="number" name="istri_umur_saat_menikah" value="{{ row.istri_umur_saat_menikah }}" required></div>
+            </div>
+            <div class="grid">
+                <div class="field"><label>Wali Nikah / Ijab</label><input name="wali_nikah" value="{{ row.wali_nikah }}" required></div>
+                <div class="field"><label>Qobul Oleh</label><input name="qabul_oleh" value="{{ row.qabul_oleh }}" required></div>
+            </div>
+            <div class="grid">
+                <div class="field"><label>Saksi 1</label><input name="saksi_1" value="{{ row.saksi_1 }}" required></div>
+                <div class="field"><label>Saksi 2</label><input name="saksi_2" value="{{ row.saksi_2 }}" required></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header"><h2>Data KUA dan Alasan</h2></div>
+        <div class="form-card-body">
+            <div class="field">
+                <label>Cantumkan Suket KUA</label>
+                <select name="cantumkan_suket_kua">
+                    <option value="tidak" {% if row.cantumkan_suket_kua == "tidak" %}selected{% endif %}>Tidak</option>
+                    <option value="ya" {% if row.cantumkan_suket_kua == "ya" %}selected{% endif %}>Ya</option>
+                </select>
+            </div>
+            <div class="grid">
+                <div class="field"><label>Nomor Suket KUA</label><input name="nomor_suket_kua" value="{{ row.nomor_suket_kua or '' }}"></div>
+                <div class="field"><label>Tanggal Suket KUA</label><input type="date" name="tanggal_suket_kua" value="{{ row.tanggal_suket_kua or '' }}"></div>
+            </div>
+            <div class="grid-3">
+                <div class="field"><label>Kecamatan KUA</label><input name="kecamatan_kua" value="{{ row.kecamatan_kua }}" required></div>
+                <div class="field"><label>Kabupaten/Kota KUA</label><input name="kabupaten_kua" value="{{ row.kabupaten_kua }}" required></div>
+                <div class="field"><label>Provinsi KUA</label><input name="provinsi_kua" value="{{ row.provinsi_kua }}" required></div>
+            </div>
+            <div class="field"><label>Alasan Tidak Tercatat</label><textarea name="alasan_itsbat" required>{{ data.alasan_itsbat }}</textarea></div>
+            <div class="field"><label>Kepentingan Hukum</label><textarea name="kepentingan_hukum" required>{{ data.kepentingan_hukum }}</textarea></div>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header"><h2>Data Anak</h2></div>
+        <div class="form-card-body">
+            <div class="grid">
+                <div class="field"><label>Jumlah Anak</label><input type="number" name="jumlah_anak" value="{{ row.jumlah_anak or '' }}" min="0" max="5"></div>
+                <div class="field"><label>Jumlah Anak Terbilang</label><input name="jumlah_anak_terbilang" value="{{ row.jumlah_anak_terbilang or '' }}"></div>
+            </div>
+
+            {% for i in range(1, 6) %}
+            {% set nama = row|attr("anak_" ~ i ~ "_nama") %}
+            {% set jk = row|attr("anak_" ~ i ~ "_jenis_kelamin") %}
+            {% set tempat = row|attr("anak_" ~ i ~ "_tempat_lahir") %}
+            {% set tanggal = row|attr("anak_" ~ i ~ "_tanggal_lahir") %}
+            <div class="mini-card">
+                <h3>Anak {{ i }}</h3>
+                <div class="field"><label>Nama</label><input name="anak_{{ i }}_nama" value="{{ nama or '' }}"></div>
+                <div class="grid">
+                    <div class="field"><label>Jenis Kelamin</label><input name="anak_{{ i }}_jenis_kelamin" value="{{ jk or '' }}"></div>
+                    <div class="field"><label>Tempat Lahir</label><input name="anak_{{ i }}_tempat_lahir" value="{{ tempat or '' }}"></div>
+                </div>
+                <div class="field"><label>Tanggal Lahir</label><input type="date" name="anak_{{ i }}_tanggal_lahir" value="{{ tanggal or '' }}"></div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div class="submit-panel">
+        <a href="/admin/permohonan/{{ row.id }}" class="cancel">Batal</a>
+        <button type="submit" class="submit">Simpan Perubahan</button>
+    </div>
+</form>
+
+{% endblock %}

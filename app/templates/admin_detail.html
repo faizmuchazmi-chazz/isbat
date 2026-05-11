@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .detail-hero {
+        background: linear-gradient(135deg, #14532d, #166534);
+        color: #fff;
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 14px 34px rgba(20, 83, 45, 0.18);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .detail-hero h1 {
+        margin: 0;
+        font-size: 25px;
+        letter-spacing: -0.3px;
+    }
+
+    .detail-hero p {
+        margin: 6px 0 0;
+        color: rgba(255, 255, 255, 0.86);
+    }
+
+    .detail-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .detail-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        padding: 10px 13px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 800;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .detail-btn-light {
+        background: #fff;
+        color: #14532d;
+    }
+
+    .detail-btn-outline {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+    }
+
+    .detail-btn-edit {
+        background: #fef3c7;
+        color: #92400e;
+        border-color: #fde68a;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 22px;
+    }
+
+    .summary-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .summary-label {
+        margin: 0;
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.45px;
+    }
+
+    .summary-value {
+        margin: 8px 0 0;
+        color: #111827;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .detail-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        margin-bottom: 22px;
+        overflow: hidden;
+    }
+
+    .detail-card-header {
+        padding: 17px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        background: linear-gradient(180deg, #fff, #f9fafb);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .detail-card-number {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: #14532d;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        flex-shrink: 0;
+    }
+
+    .detail-card-header h2 {
+        margin: 0;
+        border: 0;
+        padding: 0;
+        font-size: 18px;
+    }
+
+    .detail-card-body {
+        padding: 20px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .info-item {
+        border: 1px solid #eef0f3;
+        border-radius: 14px;
+        padding: 13px;
+        background: #fcfcfd;
+    }
+
+    .info-item.full {
+        grid-column: 1 / -1;
+    }
+
+    .info-label {
+        margin: 0 0 5px;
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.35px;
+    }
+
+    .info-value {
+        margin: 0;
+        color: #111827;
+        font-weight: 650;
+        white-space: pre-wrap;
+    }
+
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 6px 11px;
+        background: #dcfce7;
+        color: #166534;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: capitalize;
+    }
+
+    .children-list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .child-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 14px;
+        background: #f9fafb;
+    }
+
+    .child-title {
+        margin: 0 0 8px;
+        color: #14532d;
+        font-weight: 800;
+    }
+
+    .empty-note {
+        padding: 14px;
+        background: #f9fafb;
+        border: 1px dashed #d1d5db;
+        border-radius: 14px;
+        color: #6b7280;
+    }
+
+    @media (max-width: 860px) {
+        .detail-hero {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .summary-grid,
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-actions {
+            width: 100%;
+        }
+
+        .detail-btn {
+            flex: 1;
+        }
+    }
+</style>
+
+<div class="detail-hero">
+    <div>
+        <h1>Detail Permohonan</h1>
+        <p>{{ row.nomor_permohonan }} • Status: {{ row.status }}</p>
+    </div>
+    <div class="detail-actions">
+        <a class="detail-btn detail-btn-edit" href="/admin/permohonan/{{ row.id }}/edit">Edit Data</a>
+        <a class="detail-btn detail-btn-light" href="/permohonan/{{ row.id }}/download">Download Word</a>
+        <a class="detail-btn detail-btn-outline" href="/admin">Kembali</a>
+    </div>
+</div>
+
+<div class="summary-grid">
+    <div class="summary-card">
+        <p class="summary-label">Nomor Permohonan</p>
+        <p class="summary-value">{{ row.nomor_permohonan }}</p>
+    </div>
+    <div class="summary-card">
+        <p class="summary-label">Tanggal Input</p>
+        <p class="summary-value">{{ row.created_at.strftime("%d-%m-%Y") }}</p>
+    </div>
+    <div class="summary-card">
+        <p class="summary-label">Status</p>
+        <p class="summary-value"><span class="status-pill">{{ row.status }}</span></p>
+    </div>
+</div>
+
+<section class="detail-card">
+    <div class="detail-card-header">
+        <span class="detail-card-number">1</span>
+        <h2>Data Suami / Pemohon I</h2>
+    </div>
+    <div class="detail-card-body">
+        <div class="info-grid">
+            <div class="info-item"><p class="info-label">Nama</p><p class="info-value">{{ row.suami_nama }}</p></div>
+            <div class="info-item"><p class="info-label">NIK</p><p class="info-value">{{ data.suami_nik }}</p></div>
+            <div class="info-item"><p class="info-label">Umur</p><p class="info-value">{{ row.suami_umur }} Tahun</p></div>
+            <div class="info-item"><p class="info-label">Agama</p><p class="info-value">{{ row.suami_agama }}</p></div>
+            <div class="info-item"><p class="info-label">Pendidikan</p><p class="info-value">{{ row.suami_pendidikan }}</p></div>
+            <div class="info-item"><p class="info-label">Tempat/Tanggal Lahir</p><p class="info-value">{{ row.suami_tempat_lahir }}, {{ format_tanggal(row.suami_tanggal_lahir) }}</p></div>
+            <div class="info-item"><p class="info-label">Pekerjaan</p><p class="info-value">{{ row.suami_pekerjaan }}</p></div>
+            <div class="info-item"><p class="info-label">Email</p><p class="info-value">{{ data.suami_email if data.suami_email else "-" }}</p></div>
+            <div class="info-item full"><p class="info-label">Alamat</p><p class="info-value">{{ data.suami_alamat }}</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="detail-card">
+    <div class="detail-card-header">
+        <span class="detail-card-number">2</span>
+        <h2>Data Istri / Pemohon II</h2>
+    </div>
+    <div class="detail-card-body">
+        <div class="info-grid">
+            <div class="info-item"><p class="info-label">Nama</p><p class="info-value">{{ row.istri_nama }}</p></div>
+            <div class="info-item"><p class="info-label">NIK</p><p class="info-value">{{ data.istri_nik }}</p></div>
+            <div class="info-item"><p class="info-label">Umur</p><p class="info-value">{{ row.istri_umur }} Tahun</p></div>
+            <div class="info-item"><p class="info-label">Agama</p><p class="info-value">{{ row.istri_agama }}</p></div>
+            <div class="info-item"><p class="info-label">Pendidikan</p><p class="info-value">{{ row.istri_pendidikan }}</p></div>
+            <div class="info-item"><p class="info-label">Tempat/Tanggal Lahir</p><p class="info-value">{{ row.istri_tempat_lahir }}, {{ format_tanggal(row.istri_tanggal_lahir) }}</p></div>
+            <div class="info-item"><p class="info-label">Pekerjaan</p><p class="info-value">{{ row.istri_pekerjaan }}</p></div>
+            <div class="info-item full"><p class="info-label">Alamat</p><p class="info-value">{{ data.istri_alamat }}</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="detail-card">
+    <div class="detail-card-header">
+        <span class="detail-card-number">3</span>
+        <h2>Data Pernikahan</h2>
+    </div>
+    <div class="detail-card-body">
+        <div class="info-grid">
+            <div class="info-item"><p class="info-label">Tanggal Menikah</p><p class="info-value">{{ format_tanggal(row.tanggal_menikah) }}</p></div>
+            <div class="info-item"><p class="info-label">Mahar</p><p class="info-value">{{ row.mahar }}</p></div>
+            <div class="info-item full"><p class="info-label">Tempat Menikah</p><p class="info-value">{{ data.tempat_menikah }}</p></div>
+            <div class="info-item"><p class="info-label">Status Suami Saat Menikah</p><p class="info-value">{{ row.suami_status_saat_menikah }}, umur {{ row.suami_umur_saat_menikah }} tahun</p></div>
+            <div class="info-item"><p class="info-label">Status Istri Saat Menikah</p><p class="info-value">{{ row.istri_status_saat_menikah }}, umur {{ row.istri_umur_saat_menikah }} tahun</p></div>
+            <div class="info-item"><p class="info-label">Wali Nikah / Ijab</p><p class="info-value">{{ row.wali_nikah }}</p></div>
+            <div class="info-item"><p class="info-label">Qobul Oleh</p><p class="info-value">{{ row.qabul_oleh }}</p></div>
+            <div class="info-item"><p class="info-label">Saksi 1</p><p class="info-value">{{ row.saksi_1 }}</p></div>
+            <div class="info-item"><p class="info-label">Saksi 2</p><p class="info-value">{{ row.saksi_2 }}</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="detail-card">
+    <div class="detail-card-header">
+        <span class="detail-card-number">4</span>
+        <h2>Data KUA dan Alasan</h2>
+    </div>
+    <div class="detail-card-body">
+        <div class="info-grid">
+            <div class="info-item"><p class="info-label">Cantumkan Suket KUA</p><p class="info-value">{{ row.cantumkan_suket_kua }}</p></div>
+            <div class="info-item"><p class="info-label">Nomor Suket KUA</p><p class="info-value">{{ row.nomor_suket_kua if row.nomor_suket_kua else "-" }}</p></div>
+            <div class="info-item"><p class="info-label">Tanggal Suket KUA</p><p class="info-value">{{ format_tanggal(row.tanggal_suket_kua) if row.tanggal_suket_kua else "-" }}</p></div>
+            <div class="info-item"><p class="info-label">KUA</p><p class="info-value">Kecamatan {{ row.kecamatan_kua }}, Kabupaten {{ row.kabupaten_kua }}, Provinsi {{ row.provinsi_kua }}</p></div>
+            <div class="info-item full"><p class="info-label">Alasan Tidak Tercatat</p><p class="info-value">{{ data.alasan_itsbat }}</p></div>
+            <div class="info-item full"><p class="info-label">Kepentingan Hukum</p><p class="info-value">{{ data.kepentingan_hukum }}</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="detail-card">
+    <div class="detail-card-header">
+        <span class="detail-card-number">5</span>
+        <h2>Data Anak</h2>
+    </div>
+    <div class="detail-card-body">
+        <div class="info-grid" style="margin-bottom: 14px;">
+            <div class="info-item"><p class="info-label">Jumlah Anak</p><p class="info-value">{{ row.jumlah_anak if row.jumlah_anak else "0" }}</p></div>
+            <div class="info-item"><p class="info-label">Terbilang</p><p class="info-value">{{ row.jumlah_anak_terbilang if row.jumlah_anak_terbilang else "-" }}</p></div>
+        </div>
+
+        <div class="children-list">
+            {% for i in range(1, 6) %}
+                {% set nama = row|attr("anak_" ~ i ~ "_nama") %}
+                {% set jk = row|attr("anak_" ~ i ~ "_jenis_kelamin") %}
+                {% set tempat = row|attr("anak_" ~ i ~ "_tempat_lahir") %}
+                {% set tanggal = row|attr("anak_" ~ i ~ "_tanggal_lahir") %}
+                {% if nama %}
+                    <div class="child-card">
+                        <p class="child-title">Anak {{ i }}</p>
+                        <div class="info-grid">
+                            <div class="info-item"><p class="info-label">Nama</p><p class="info-value">{{ nama }}</p></div>
+                            <div class="info-item"><p class="info-label">Jenis Kelamin</p><p class="info-value">{{ jk }}</p></div>
+                            <div class="info-item"><p class="info-label">Tempat Lahir</p><p class="info-value">{{ tempat }}</p></div>
+                            <div class="info-item"><p class="info-label">Tanggal Lahir</p><p class="info-value">{{ format_tanggal(tanggal) }}</p></div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            {% if not row.anak_1_nama and not row.anak_2_nama and not row.anak_3_nama and not row.anak_4_nama and not row.anak_5_nama %}
+                <div class="empty-note">Belum ada data anak yang diisi.</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<div class="detail-actions" style="margin-bottom: 30px;">
+    <a class="detail-btn detail-btn-edit" href="/admin/permohonan/{{ row.id }}/edit">Edit Data</a>
+    <a class="detail-btn detail-btn-light" style="background:#14532d;color:#fff;" href="/permohonan/{{ row.id }}/download">Download Word</a>
+    <a class="detail-btn detail-btn-outline" style="background:#4b5563;color:#fff;" href="/admin">Kembali ke Dashboard</a>
+</div>
+
+{% endblock %}

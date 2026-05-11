@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Admin - Isbat Nikah PA Rangkasbitung</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --primary: #14532d;
+            --primary-2: #166534;
+            --gold: #d6a84f;
+            --bg: #f3f6f4;
+            --text: #111827;
+            --muted: #6b7280;
+            --line: #e5e7eb;
+            --danger: #b42318;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 10% 10%, rgba(20, 83, 45, 0.22), transparent 28%),
+                radial-gradient(circle at 90% 20%, rgba(214, 168, 79, 0.20), transparent 25%),
+                linear-gradient(135deg, #f8fafc, var(--bg));
+            display: grid;
+            place-items: center;
+            padding: 22px;
+        }
+
+        .login-shell {
+            width: 100%;
+            max-width: 980px;
+            display: grid;
+            grid-template-columns: 1fr 430px;
+            background: #fff;
+            border: 1px solid rgba(229, 231, 235, 0.9);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(15, 23, 42, 0.16);
+        }
+
+        .login-info {
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: #fff;
+            padding: 42px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-info::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            right: -90px;
+            bottom: -90px;
+        }
+
+        .logo-box {
+            width: 62px;
+            height: 62px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .login-info h1 {
+            margin: 0;
+            font-size: 30px;
+            line-height: 1.25;
+            letter-spacing: -0.4px;
+        }
+
+        .login-info p {
+            margin: 14px 0 0;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .security-list {
+            margin-top: 32px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .security-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.90);
+        }
+
+        .check {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #2a1a05;
+            font-weight: 900;
+        }
+
+        .login-form-area {
+            padding: 42px;
+        }
+
+        .form-title {
+            margin: 0;
+            font-size: 25px;
+            letter-spacing: -0.3px;
+        }
+
+        .form-subtitle {
+            margin: 8px 0 26px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .alert {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            color: var(--danger);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 7px;
+            color: #243044;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 14px;
+            padding: 13px 14px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary-2);
+            box-shadow: 0 0 0 4px rgba(22, 101, 52, 0.12);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 92px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: #f3f4f6;
+            color: #374151;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .submit-button {
+            width: 100%;
+            border: none;
+            border-radius: 15px;
+            padding: 14px 18px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 12px 22px rgba(20, 83, 45, 0.20);
+            margin-top: 8px;
+        }
+
+        .submit-button:hover {
+            background: var(--primary-2);
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            border-top: 1px solid var(--line);
+            padding-top: 16px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .small-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        @media (max-width: 880px) {
+            .login-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .login-info {
+                padding: 30px;
+            }
+
+            .login-form-area {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 12px;
+            }
+
+            .login-shell {
+                border-radius: 20px;
+            }
+
+            .login-info,
+            .login-form-area {
+                padding: 24px;
+            }
+
+            .login-info h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="login-shell">
+        <section class="login-info">
+            <div class="logo-box">PA</div>
+            <h1>Dashboard Admin Isbat Nikah</h1>
+            <p>
+                Area khusus petugas untuk melihat, mengelola, dan mengunduh data permohonan Isbat Nikah
+                Pengadilan Agama Rangkasbitung.
+            </p>
+
+            <div class="security-list">
+                <div class="security-item">
+                    <span class="check">✓</span>
+                    <span>Akses dashboard dibatasi hanya untuk admin/petugas yang memiliki kredensial.</span>
+                </div>
+                <div class="security-item">
+                    <span class="check">✓</span>
+                    <span>Sesi login menggunakan cookie HTTP-only untuk mengurangi risiko akses tidak sah.</span>
+                </div>
+                <div class="security-item">
+                    <span class="check">✓</span>
+                    <span>Data sensitif tetap dikelola melalui mekanisme enkripsi aplikasi.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-form-area">
+            <h2 class="form-title">Masuk Admin</h2>
+            <p class="form-subtitle">
+                Masukkan nama pengguna dan sandi admin untuk membuka dashboard permohonan.
+            </p>
+
+            {% if error %}
+            <div class="alert">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="/login" id="loginForm">
+                <div class="field">
+                    <label for="username">Nama Pengguna</label>
+                    <input id="username" name="username" type="text" autocomplete="username" autofocus required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Sandi</label>
+                    <div class="password-wrap">
+                        <input id="password" name="password" type="password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">Lihat</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button" id="submitButton">Masuk Dashboard</button>
+            </form>
+
+            <div class="footer-note">
+                Untuk keamanan produksi, gunakan sandi kuat, HTTPS, WAF, dan akses admin terbatas.
+                <br>
+                <a href="/" class="small-link">Kembali ke Form Permohonan</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const password = document.getElementById("password");
+            const toggle = document.getElementById("togglePassword");
+            const form = document.getElementById("loginForm");
+            const submit = document.getElementById("submitButton");
+
+            if (toggle && password) {
+                toggle.addEventListener("click", function () {
+                    const isPassword = password.getAttribute("type") === "password";
+                    password.setAttribute("type", isPassword ? "text" : "password");
+                    toggle.textContent = isPassword ? "Tutup" : "Lihat";
+                });
+            }
+
+            if (form && submit) {
+                form.addEventListener("submit", function () {
+                    submit.disabled = true;
+                    submit.textContent = "Memeriksa...";
+                });
+            }
+        });
+    </script>
+</body>
+</html>

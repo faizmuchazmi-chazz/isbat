@@ -1,0 +1,480 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero-card">
+    <div class="hero-card-body">
+        <div>
+            <h1 class="hero-title">Generator Permohonan Isbat Nikah</h1>
+            <p class="hero-desc">
+                Isi data para pihak secara lengkap. Sistem akan menyimpan data permohonan dan membuat draf
+                Surat Permohonan Isbat Nikah dalam format Word.
+            </p>
+        </div>
+        <div class="notice-box">
+            <strong>Catatan:</strong> Aplikasi ini hanya membantu pembuatan draf permohonan. Permohonan tetap diperiksa
+            oleh Majelis Hakim sesuai ketentuan hukum yang berlaku.
+        </div>
+    </div>
+</div>
+
+<div class="progress-panel">
+    <p class="progress-title">Tahapan Pengisian</p>
+    <div class="steps">
+        <div class="step"><span class="step-number">1</span><br>Pengadilan</div>
+        <div class="step"><span class="step-number">2</span><br>Pemohon I</div>
+        <div class="step"><span class="step-number">3</span><br>Pemohon II</div>
+        <div class="step"><span class="step-number">4</span><br>Pernikahan</div>
+        <div class="step"><span class="step-number">5</span><br>KUA</div>
+        <div class="step"><span class="step-number">6</span><br>Anak</div>
+        <div class="step"><span class="step-number">7</span><br>Submit</div>
+    </div>
+</div>
+
+<form method="post" action="/permohonan" id="permohonanForm">
+
+    <section class="form-card">
+        <div class="form-card-header">
+            <span class="section-number">1</span>
+            <div>
+                <h2 class="section-heading">Data Pengadilan</h2>
+                <p class="section-desc">Tujuan surat permohonan.</p>
+            </div>
+        </div>
+        <div class="form-card-body">
+            <div class="grid">
+                <div class="field">
+                    <label>Nama Pengadilan Agama <span class="required">*</span></label>
+                    <input name="nama_pengadilan" value="Rangkasbitung" required>
+                </div>
+                <div class="field">
+                    <label>Kota/Kabupaten <span class="required">*</span></label>
+                    <input name="kota_pengadilan" value="Rangkasbitung" required>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header">
+            <span class="section-number">2</span>
+            <div>
+                <h2 class="section-heading">Data Suami / Pemohon I</h2>
+                <p class="section-desc">Isi sesuai identitas resmi Pemohon I.</p>
+            </div>
+        </div>
+        <div class="form-card-body">
+            <div class="field">
+                <label>Nama Lengkap <span class="required">*</span></label>
+                <input name="suami_nama" required>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>NIK <span class="required">*</span></label>
+                    <input name="suami_nik" maxlength="16" minlength="16" pattern="[0-9]{16}" inputmode="numeric" required>
+                    <div class="hint">NIK wajib 16 digit angka.</div>
+                </div>
+                <div class="field">
+                    <label>Umur Saat Mengajukan Permohonan <span class="required">*</span></label>
+                    <input type="number" name="suami_umur" min="1" max="120" required>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Agama <span class="required">*</span></label>
+                    <input name="suami_agama" value="Islam" required>
+                </div>
+                <div class="field">
+                    <label>Pendidikan Terakhir <span class="required">*</span></label>
+                    <select name="suami_pendidikan" required>
+                        <option value="">Pilih pendidikan</option>
+                        <option value="Tidak Sekolah">Tidak Sekolah</option>
+                        <option value="SD">SD</option>
+                        <option value="SMP">SMP</option>
+                        <option value="SMA">SMA</option>
+                        <option value="D1">D1</option>
+                        <option value="D2">D2</option>
+                        <option value="D3">D3</option>
+                        <option value="S1">S1</option>
+                        <option value="S2">S2</option>
+                        <option value="S3">S3</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Tempat Lahir <span class="required">*</span></label>
+                    <input name="suami_tempat_lahir" required>
+                </div>
+                <div class="field">
+                    <label>Tanggal Lahir <span class="required">*</span></label>
+                    <input type="date" name="suami_tanggal_lahir" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Pekerjaan <span class="required">*</span></label>
+                <input name="suami_pekerjaan" required>
+            </div>
+
+            <div class="field">
+                <label>Alamat Lengkap <span class="required">*</span></label>
+                <textarea name="suami_alamat" rows="3" required></textarea>
+            </div>
+
+            <div class="field">
+                <label>Domisili Elektronik / Email Suami</label>
+                <input type="email" name="suami_email" placeholder="contoh@email.com">
+                <div class="hint">Boleh dikosongkan jika tidak ada.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header">
+            <span class="section-number">3</span>
+            <div>
+                <h2 class="section-heading">Data Istri / Pemohon II</h2>
+                <p class="section-desc">Isi sesuai identitas resmi Pemohon II.</p>
+            </div>
+        </div>
+        <div class="form-card-body">
+            <div class="field">
+                <label>Nama Lengkap <span class="required">*</span></label>
+                <input name="istri_nama" required>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>NIK <span class="required">*</span></label>
+                    <input name="istri_nik" maxlength="16" minlength="16" pattern="[0-9]{16}" inputmode="numeric" required>
+                    <div class="hint">NIK wajib 16 digit angka.</div>
+                </div>
+                <div class="field">
+                    <label>Umur Saat Mengajukan Permohonan <span class="required">*</span></label>
+                    <input type="number" name="istri_umur" min="1" max="120" required>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Agama <span class="required">*</span></label>
+                    <input name="istri_agama" value="Islam" required>
+                </div>
+                <div class="field">
+                    <label>Pendidikan Terakhir <span class="required">*</span></label>
+                    <select name="istri_pendidikan" required>
+                        <option value="">Pilih pendidikan</option>
+                        <option value="Tidak Sekolah">Tidak Sekolah</option>
+                        <option value="SD">SD</option>
+                        <option value="SMP">SMP</option>
+                        <option value="SMA">SMA</option>
+                        <option value="D1">D1</option>
+                        <option value="D2">D2</option>
+                        <option value="D3">D3</option>
+                        <option value="S1">S1</option>
+                        <option value="S2">S2</option>
+                        <option value="S3">S3</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Tempat Lahir <span class="required">*</span></label>
+                    <input name="istri_tempat_lahir" required>
+                </div>
+                <div class="field">
+                    <label>Tanggal Lahir <span class="required">*</span></label>
+                    <input type="date" name="istri_tanggal_lahir" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Pekerjaan <span class="required">*</span></label>
+                <input name="istri_pekerjaan" required>
+            </div>
+
+            <div class="field">
+                <label>Alamat Lengkap <span class="required">*</span></label>
+                <textarea name="istri_alamat" rows="3" required></textarea>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header">
+            <span class="section-number">4</span>
+            <div>
+                <h2 class="section-heading">Data Pernikahan</h2>
+                <p class="section-desc">Data pernikahan yang dimohonkan pengesahannya.</p>
+            </div>
+        </div>
+        <div class="form-card-body">
+            <div class="grid">
+                <div class="field">
+                    <label>Tanggal Menikah <span class="required">*</span></label>
+                    <input type="date" name="tanggal_menikah" required>
+                </div>
+                <div class="field">
+                    <label>Mahar / Maskawin <span class="required">*</span></label>
+                    <input name="mahar" placeholder="Contoh: emas seberat 5 gram dibayar tunai" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Tempat Menikah Lengkap <span class="required">*</span></label>
+                <textarea name="tempat_menikah" rows="3" required></textarea>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Status Suami Saat Menikah <span class="required">*</span></label>
+                    <select name="suami_status_saat_menikah" required>
+                        <option value="">Pilih status</option>
+                        <option value="Perjaka">Perjaka</option>
+                        <option value="Duda">Duda</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Umur Suami Saat Menikah <span class="required">*</span></label>
+                    <input type="number" name="suami_umur_saat_menikah" min="1" max="120" required>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Status Istri Saat Menikah <span class="required">*</span></label>
+                    <select name="istri_status_saat_menikah" required>
+                        <option value="">Pilih status</option>
+                        <option value="Perawan">Perawan</option>
+                        <option value="Janda (cerai hidup)">Janda (cerai hidup)</option>
+                        <option value="Janda (cerai mati)">Janda (cerai mati)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Umur Istri Saat Menikah <span class="required">*</span></label>
+                    <input type="number" name="istri_umur_saat_menikah" min="1" max="120" required>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Wali Nikah / Yang Mengucapkan Ijab <span class="required">*</span></label>
+                    <input name="wali_nikah" required>
+                </div>
+                <div class="field">
+                    <label>Yang Mengucapkan Qobul <span class="required">*</span></label>
+                    <input name="qabul_oleh" value="Pemohon I" required>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Saksi 1 <span class="required">*</span></label>
+                    <input name="saksi_1" required>
+                </div>
+                <div class="field">
+                    <label>Saksi 2 <span class="required">*</span></label>
+                    <input name="saksi_2" required>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header">
+            <span class="section-number">5</span>
+            <div>
+                <h2 class="section-heading">Data KUA dan Alasan Permohonan</h2>
+                <p class="section-desc">Informasi KUA dan alasan pernikahan belum tercatat.</p>
+            </div>
+        </div>
+        <div class="form-card-body">
+            <div class="field">
+                <label>Cantumkan Surat Keterangan Nikah Tidak Tercatat pada Posita Angka 1?</label>
+                <select name="cantumkan_suket_kua" id="cantumkan_suket_kua">
+                    <option value="tidak">Tidak</option>
+                    <option value="ya">Ya</option>
+                </select>
+            </div>
+
+            <div id="suket_kua_fields" class="mini-card hidden">
+                <h3 class="mini-card-title">Detail Surat Keterangan KUA</h3>
+                <div class="field">
+                    <label>Nomor Surat Keterangan Nikah Tidak Tercatat</label>
+                    <input name="nomor_suket_kua" id="nomor_suket_kua">
+                </div>
+                <div class="field">
+                    <label>Tanggal Surat Keterangan KUA</label>
+                    <input type="date" name="tanggal_suket_kua" id="tanggal_suket_kua">
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="field">
+                    <label>Kecamatan KUA <span class="required">*</span></label>
+                    <input name="kecamatan_kua" value="Rangkasbitung" required>
+                </div>
+                <div class="field">
+                    <label>Kabupaten/Kota KUA <span class="required">*</span></label>
+                    <input name="kabupaten_kua" value="Lebak" required>
+                </div>
+                <div class="field">
+                    <label>Provinsi KUA <span class="required">*</span></label>
+                    <input name="provinsi_kua" value="Banten" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Alasan Pernikahan Tidak Tercatat <span class="required">*</span></label>
+                <textarea name="alasan_itsbat" rows="4" required></textarea>
+            </div>
+
+            <div class="field">
+                <label>Kepentingan Hukum / Keperluan Akta Nikah <span class="required">*</span></label>
+                <textarea name="kepentingan_hukum" rows="3" required>kepentingan hukum lainnya yang berkaitan dengan perkawinan Para Pemohon</textarea>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header">
+            <span class="section-number">6</span>
+            <div>
+                <h2 class="section-heading">Data Anak, Jika Ada</h2>
+                <p class="section-desc">Isi bagian ini jika Para Pemohon sudah dikaruniai anak. Maksimal 5 anak untuk versi awal.</p>
+            </div>
+        </div>
+        <div class="form-card-body">
+            <div class="grid">
+                <div class="field">
+                    <label>Jumlah Anak</label>
+                    <input type="number" name="jumlah_anak" id="jumlah_anak" min="0" max="5" placeholder="Contoh: 3">
+                </div>
+                <div class="field">
+                    <label>Jumlah Anak Terbilang</label>
+                    <input name="jumlah_anak_terbilang" placeholder="Contoh: tiga">
+                </div>
+            </div>
+
+            {% for i in range(1, 6) %}
+            <div class="mini-card anak-card" data-anak="{{ i }}">
+                <h3 class="mini-card-title">Anak {{ i }}</h3>
+                <div class="field">
+                    <label>Nama Anak {{ i }}</label>
+                    <input name="anak_{{ i }}_nama">
+                </div>
+                <div class="grid">
+                    <div class="field">
+                        <label>Jenis Kelamin</label>
+                        <select name="anak_{{ i }}_jenis_kelamin">
+                            <option value="">Pilih jenis kelamin</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Tempat Lahir</label>
+                        <input name="anak_{{ i }}_tempat_lahir">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Tanggal Lahir</label>
+                    <input type="date" name="anak_{{ i }}_tanggal_lahir">
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="form-card">
+        <div class="form-card-header">
+            <span class="section-number">7</span>
+            <div>
+                <h2 class="section-heading">Persetujuan dan Pengiriman</h2>
+                <p class="section-desc">Periksa kembali data sebelum membuat surat.</p>
+            </div>
+        </div>
+        <div class="form-card-body">
+            <label class="agreement">
+                <input type="checkbox" name="persetujuan" value="setuju" required>
+                <span>Saya menyatakan data yang diisi adalah benar dan setuju data diproses untuk pembuatan draf Surat Permohonan Isbat Nikah.</span>
+            </label>
+        </div>
+    </section>
+
+    <div class="submit-panel">
+        <p class="submit-note">Setelah tombol ditekan, data akan disimpan dan dokumen Word akan dibuat otomatis.</p>
+        <button type="submit" id="submitBtn">Simpan dan Buat Surat Word</button>
+    </div>
+
+</form>
+
+<script>
+    function toggleSuketKua() {
+        const select = document.getElementById("cantumkan_suket_kua");
+        const box = document.getElementById("suket_kua_fields");
+        const nomor = document.getElementById("nomor_suket_kua");
+        const tanggal = document.getElementById("tanggal_suket_kua");
+
+        if (!select || !box) return;
+
+        const show = select.value === "ya";
+        box.classList.toggle("hidden", !show);
+
+        if (nomor) nomor.required = show;
+        if (tanggal) tanggal.required = show;
+    }
+
+    function toggleAnakCards() {
+        const jumlahInput = document.getElementById("jumlah_anak");
+        const cards = document.querySelectorAll(".anak-card");
+        let jumlah = parseInt(jumlahInput && jumlahInput.value ? jumlahInput.value : "0", 10);
+
+        if (isNaN(jumlah) || jumlah < 0) jumlah = 0;
+        if (jumlah > 5) jumlah = 5;
+
+        cards.forEach(function(card) {
+            const no = parseInt(card.getAttribute("data-anak"), 10);
+            card.classList.toggle("hidden", no > jumlah);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const suket = document.getElementById("cantumkan_suket_kua");
+        const jumlah = document.getElementById("jumlah_anak");
+        const form = document.getElementById("permohonanForm");
+        const submitBtn = document.getElementById("submitBtn");
+
+        toggleSuketKua();
+        toggleAnakCards();
+
+        if (suket) suket.addEventListener("change", toggleSuketKua);
+        if (jumlah) jumlah.addEventListener("input", toggleAnakCards);
+
+            if (form && submitBtn) {
+                function resetSubmitButton() {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Simpan dan Buat Surat Word";
+                }
+
+                form.addEventListener("submit", function() {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = "Memproses Dokumen...";
+
+                    setTimeout(function() {
+                        resetSubmitButton();
+                    }, 5000);
+                });
+
+                window.addEventListener("pageshow", function() {
+                    resetSubmitButton();
+                });
+            }
+    });
+</script>
+
+{% endblock %}
