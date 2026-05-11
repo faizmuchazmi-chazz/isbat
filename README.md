@@ -107,3 +107,4 @@ Untuk produksi:
 - matikan akses database dari internet;
 - jangan simpan file output Word permanen di folder publik;
 - audit keamanan sebelum online.
+# isbat
